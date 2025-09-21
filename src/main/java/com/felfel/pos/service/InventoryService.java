@@ -4,7 +4,7 @@ import com.felfel.pos.dao.CategoryDao;
 import com.felfel.pos.dao.ProductDao;
 import com.felfel.pos.entity.Category;
 import com.felfel.pos.entity.Product;
-import com.felfel.pos.util.TablePrinter;
+
 
 import java.util.List;
 import java.util.Map;

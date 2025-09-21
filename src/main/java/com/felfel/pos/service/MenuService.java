@@ -2,7 +2,7 @@ package com.felfel.pos.service;
 
 import com.felfel.pos.dao.PurchaseDao;
 import com.felfel.pos.entity.Purchase;
-import com.felfel.pos.util.TablePrinter;
+
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;

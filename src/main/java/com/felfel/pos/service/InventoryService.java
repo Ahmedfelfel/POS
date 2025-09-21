@@ -18,6 +18,7 @@ import static com.felfel.pos.util.TablePrinter.*;
  * <p>It uses CategoryDao and ProductDao for persistence and prints results to System.out. Methods that accept
  * a Scanner will block waiting for user input and are designed for CLI use.
  */
+@SuppressWarnings("ALL")
 public class InventoryService {
     private final CategoryDao categoryDao = new CategoryDao();
     private final ProductDao productDao = new ProductDao();
@@ -94,6 +95,7 @@ public class InventoryService {
             System.out.println(divider(widths));
         } catch (Exception e) {
             System.out.println("❌ خطأ في عرض الأصناف.");
+            //noinspection CallToPrintStackTrace
             e.printStackTrace();
         }
     }

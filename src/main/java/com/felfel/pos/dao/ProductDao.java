@@ -14,6 +14,7 @@ import java.util.List;
  *
  * <p>Methods manage transactions internally and print errors to System.out if operations fail.
  */
+@SuppressWarnings("ALL")
 public class ProductDao {
     private final Session session = HibernateUtil.getSessionFactory().openSession();
 

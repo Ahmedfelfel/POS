@@ -11,6 +11,7 @@ import java.util.List;
 /**
  * DAO for Purchase entity. Responsible for recording and retrieving purchases.
  */
+@SuppressWarnings("ALL")
 public class PurchaseDao {
     private final Session session = HibernateUtil.getSessionFactory().openSession();
 

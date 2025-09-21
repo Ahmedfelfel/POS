@@ -22,6 +22,7 @@ import static com.felfel.pos.util.TablePrinter.*;
  * - This class is not synchronized; if used concurrently a calling wrapper must provide synchronization.
  * - All user-visible messages (System.out) are printed in the methods; tests needing silence should redirect output.
  */
+@SuppressWarnings("ALL")
 public class BasketService {
     /**
      * Map of products currently in the basket mapped to their requested quantities.

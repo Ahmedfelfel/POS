@@ -15,6 +15,7 @@ import jakarta.persistence.*;
  *
  * <p>This entity is used throughout the application for listing, reserving and updating stock.
  */
+@SuppressWarnings("ALL")
 @Entity
 public class Product {
     /**

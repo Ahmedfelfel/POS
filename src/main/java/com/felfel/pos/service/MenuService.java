@@ -2,12 +2,9 @@ package com.felfel.pos.service;
 
 import com.felfel.pos.dao.PurchaseDao;
 import com.felfel.pos.entity.Purchase;
-
-
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
-
 import static com.felfel.pos.util.TablePrinter.*;
 
 /**
@@ -16,6 +13,7 @@ import static com.felfel.pos.util.TablePrinter.*;
  * <p>It delegates inventory and basket actions to InventoryService and BasketService respectively.
  * Methods are interactive and print to System.out; they use the provided Scanner for user input.
  */
+@SuppressWarnings("ALL")
 public class MenuService {
     private final InventoryService inventoryService;
     private final BasketService basketService;

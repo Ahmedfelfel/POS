@@ -1,219 +1,178 @@
-# Console POS (Point-Of-Sale) System
+<h1 align="center">💳 POS (Point Of Sale)</h1>
+<p align="center">
+  <i>Console-based sales & inventory system powered by Java & Hibernate</i><br>
+  <b>Compact • Structured • Real-world Ready</b>
+</p>
 
-Author: **Ahmed Hassan Felfel**  
-Email: **ahmedhfelfel@gmail.com**
-
----
-
-## 1. High-Level Overview
-
-This project is a **console-based POS (Point-Of-Sale)** application built in Java.  
-It enables:
-
-- **Selling flow** — browse categories, select products, add to basket, checkout, print invoice, record purchase.
-- **Inventory management** — add, update, delete categories and products.
-- **Purchase history** — list all past purchases stored in the database.
-
-**Technology stack:**
-
-- Java (console application)
-- Maven (build tool)
-- JPA/Hibernate (ORM for persistence)
-- PostgreSQL (assumed database)
-- Console UI (tables, simple styling, emojis, LTR/RTL text support)
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-23-orange?logo=java" />
+  <img src="https://img.shields.io/badge/Hibernate-JPA-blue?logo=hibernate" />
+  <img src="https://img.shields.io/badge/PostgreSQL-DB-336791?logo=postgresql" />
+  <img src="https://img.shields.io/badge/License-MIT-green" />
+</p>
 
 ---
 
-## 2. Project Structure and Responsibilities
+## ✨ Overview
 
-src/main/java/com/felfel/pos
-│
-├── entity # JPA entities (Category, Product, Purchase)
-├── dao # DAOs for persistence (CRUD, queries)
-├── service # Application logic and CLI menu flows
-├── util # Helpers (Hibernate setup, table printing)
-│
-└── Main.java # Application entry point
-
-markdown
-Copy code
-
-- **`com.felfel.pos.entity`** — defines JPA entity classes (`Category`, `Product`, `Purchase`).
-- **`com.felfel.pos.dao`** — DAO classes that handle CRUD and queries.
-- **`com.felfel.pos.service`** — CLI services: menu, inventory, basket, selling flow.
-- **`com.felfel.pos.util`** — helpers such as `HibernateUtil` (SessionFactory) and `TablePrinter` (console formatting).
-- **`src/main/resources`** — configuration files (`hibernate.cfg.xml`, DB properties).
+**POS (Point Of Sale)** is a **console-based sales and inventory management system** built with **Java, JPA/Hibernate, and PostgreSQL**.  
+It provides a structured menu-driven user interface, clean persistence layer, and persistent purchase history with invoices.  
+The project is designed as both a **functional app** and a **backend engineering showcase**.
 
 ---
 
-## 3. Key Files and Their Roles
+## 🚀 Features
 
-- **`src/main/java/com/felfel/pos/Main.java`**  
-  Entry point. Creates services and initializes shared `Scanner`.
-
-- **`src/main/java/com/felfel/pos/service/MenuService.java`**  
-  Orchestrates top-level CLI menus (Sell, Inventory, Purchases, Exit).
-
-- **`src/main/java/com/felfel/pos/service/InventoryService.java`**  
-  Provides menus for category/product listing, adding, updating, and deleting.
-
-- **`src/main/java/com/felfel/pos/service/BasketService.java`**  
-  In-memory basket management: add/remove products, checkout, print invoice.
-
-- **`src/main/java/com/felfel/pos/dao/CategoryDao.java`**,  
-  **`src/main/java/com/felfel/pos/dao/ProductDao.java`**,  
-  **`src/main/java/com/felfel/pos/dao/PurchaseDao.java`**  
-  DAO classes for CRUD and entity queries.
-
-- **`src/main/java/com/felfel/pos/entity/Category.java`**,  
-  **`src/main/java/com/felfel/pos/entity/Product.java`**,  
-  **`src/main/java/com/felfel/pos/entity/Purchase.java`**  
-  JPA entity model.
-
-- **`src/main/java/com/felfel/pos/util/HibernateUtil.java`**  
-  Builds `SessionFactory`, reads DB properties from config.
-
-- **`src/main/java/com/felfel/pos/util/TablePrinter.java`**  
-  Renders console tables with LTR/RTL helpers.
-
-- **`src/main/resources/hibernate.cfg.xml`**  
-  Hibernate configuration file.
-
-- **`README.md`**  
-  Project overview and quick start guide.
+- 📦 **Manage categories & products** (CRUD operations)
+- 🗂️ **Inventory inspection & editing** through interactive menus
+- 🛒 **Selling flow** with in-memory basket and stock validation
+- 🧾 **Checkout with invoice printing** (timestamped, formatted tables)
+- 🗃️ **Persistent purchase history** stored in PostgreSQL
+- 🔐 **Secure DB config** via `config.properties` (excluded from Git)
+- 🛠️ **Maven-powered build system** for easy build/run
 
 ---
 
-## 4. Data Model Summary
+## 🧰 Tech Stack
 
-- **Category**
-    - `id` (PK)
-    - `name`
-
-- **Product**
-    - `id` (PK)
-    - `name`
-    - `price`
-    - `quantity`
-    - `category` (many-to-one `Category`)
-
-- **Purchase**
-    - `id` (PK)
-    - `total`
-    - `timestamp`
-
-**Relationships:**
-
-- A **Category** can contain many **Products**.
-- A **Product** belongs to one **Category**.
-- A **Purchase** records the result of checkout (basket total, timestamp).
+| Tool           | Purpose                           |
+|----------------|-----------------------------------|
+| Java 23        | Core language                     |
+| Hibernate JPA  | ORM & persistence                 |
+| PostgreSQL     | Relational database               |
+| Maven          | Build & dependency management     |
+| IntelliJ IDEA  | Development environment           |
 
 ---
 
-## 5. Persistence & DAOs
+## 📁 Project Structure
 
-- **Configuration:**  
-  Hibernate is configured via `src/main/resources/hibernate.cfg.xml`.  
-  `HibernateUtil` builds a `SessionFactory` on startup.
+```bash
+📦 pos-system
+ ┣ 📄 pom.xml                # Maven build file
+ ┣ 📄 .gitignore             # Git ignored files
+ ┣ 📂 src/main/java/com/felfel/pos/
+ ┃ ┣ 📄 Main.java            # Entry point
+ ┃ ┣ 📂 entity/              # JPA entities
+ ┃ ┃ ┣ Category.java
+ ┃ ┃ ┣ Product.java
+ ┃ ┃ ┗ Purchase.java
+ ┃ ┣ 📂 dao/                 # Data Access Objects
+ ┃ ┃ ┣ CategoryDao.java
+ ┃ ┃ ┣ ProductDao.java
+ ┃ ┃ ┗ PurchaseDao.java
+ ┃ ┣ 📂 service/             # Application logic
+ ┃ ┃ ┣ MenuService.java
+ ┃ ┃ ┣ InventoryService.java
+ ┃ ┃ ┗ BasketService.java
+ ┃ ┣ 📂 util/                # Helpers
+ ┃ ┃ ┣ HibernateUtil.java
+ ┃ ┃ ┗ TablePrinter.java
+ ┣ 📂 src/main/resources/
+ ┃ ┣ 📄 hibernate.cfg.xml    # Hibernate config (with placeholders)
+ ┃ ┗ 📄 config.properties    # DB credentials (gitignored)
+ ┗ 📄 README.md
+⚙️ Database & Config
 
-- **DAOs:**  
-  Each entity has a DAO (`CategoryDao`, `ProductDao`, `PurchaseDao`).  
-  Typical methods: `add`, `update`, `delete`, `getById`, `listAll`.
+Database connection settings are stored in src/main/resources/config.properties
+(excluded from Git via .gitignore for security).
 
-- **Transactions:**  
-  Each DAO method wraps persistence logic in `beginTransaction → commit`  
-  (with rollback on failure).
+db.properties example:
 
----
+db.url=jdbc:postgresql://localhost:5432/pos
+db.user=your_username
+db.password=your_password
 
-## 6. CLI Behavior & User Flows
 
-- **Main Menu options:**
-    1. Sell
-    2. Inventory
-    3. Purchases
-    4. Exit
+hibernate.cfg.xml contains placeholders (${db.url}, ${db.user}, ${db.password}) that are replaced at runtime by HibernateUtil.
 
-- **Selling flow:**
-    - Select category → list products → add to basket → view basket.
-    - Basket can be modified (remove items).
-    - Checkout: prints invoice, saves `Purchase` in DB.
+🛠️ Setup Instructions
 
-- **Inventory flow:**
-    - List categories/products.
-    - Add/update/delete categories.
-    - Add/update/delete products.
+1️⃣ Clone the repo
 
-- **Purchase history:**
-    - Fetches all `Purchase` records from DB.
-    - Displays total + timestamp in formatted table.
+git clone https://github.com/your-username/pos-system.git
+cd pos-system
 
----
 
-## 7. Console UI Details
+2️⃣ Create the PostgreSQL database
 
-- **`TablePrinter` responsibilities:**
-    - Calculate column widths dynamically.
-    - Handle LTR/RTL text alignment.
-    - Truncate text safely if too long.
-    - Render dividers and rows.
+CREATE DATABASE posdb;
 
-- **Styling:**
-    - Simple ASCII/Unicode tables.
-    - Emojis and ANSI markers for readability.
 
-- **Input:**
-    - Shared `Scanner` object, passed across services.
+3️⃣ Edit config.properties (excluded from Git)
 
----
+db.url=jdbc:postgresql://localhost:5432/posdb
+db.user=postgres
+db.password=secret
 
-## 8. Build & Run
 
-- **Build:**
-  ```bash
-  mvn clean package
-Run in IDE:
-Execute Main.main() directly.
+4️⃣ Build & Run
 
-Run packaged JAR:
+mvn clean package
+java -jar target/pos-app.jar
 
-bash
-Copy code
-java -jar target/<artifact>.jar
-Configuration:
+👥 Roles & Flows
+🛒 Selling
 
-Database connection properties are in
-src/main/resources/hibernate.cfg.xml.
+Browse categories → pick products → add to basket
 
-Loaded at startup by HibernateUtil.
+View/modify basket → checkout
 
-9. Example Outputs
-   Category listing:
+Prints invoice with total & timestamp, saves purchase in DB
 
-pgsql
-Copy code
-┌─────┬─────────────┐
-│ ID  │ Name        │
-├─────┼─────────────┤
-│ 1   │ 🍎 Fruits    │
-│ 2   │ 🥛 Dairy     │
-└─────┴─────────────┘
-Basket view:
+📦 Inventory
 
-yaml
-Copy code
-🛒 Basket:
-┌─────┬───────────────┬─────────┐
-│ ID  │ Product       │ Price   │
-├─────┼───────────────┼─────────┤
-│ 3   │ Milk          │ 15.00   │
-│ 5   │ Apple         │ 10.00   │
-└─────┴───────────────┴─────────┘
-Total: 25.00
-Invoice:
+View categories/products
 
-yaml
-Copy code
-✅ Purchase Complete
-Total: 25.00
-Timestamp: 2025-09-20 21:15
+Add, update, delete categories & products
+
+🧾 Purchases
+
+View purchase history (date + total)
+
+🎨 Console UI
+
+Emojis & Icons:
+📦 Categories, 🛒 Basket, 🧾 Invoice, ⚠️ Warnings, ✔️ Success
+
+Tables (via TablePrinter): fixed-width, aligned columns
+
+Mixed LTR/RTL support for Arabic/English names
+
+Example Invoice:
+
+🧾 محتويات السلة:
+-----------------------------------------
+ID   Name           Price     Quantity
+1    Cola           12.50     2
+-----------------------------------------
+💰 الإجمالي: 25.00
+🕒 التاريخ: 20-09-2025 21:45:10
+✔️ تم حفظ العملية بنجاح
+
+🧠 Design Principles
+
+Encapsulation: Entities separated from services
+
+Layered Architecture: DAO ↔ Service ↔ Util
+
+Persistence: Hibernate ORM with PostgreSQL backend
+
+Security: DB credentials outside codebase
+
+Maintainability: TablePrinter abstraction for consistent UI
+
+Extensibility: Ready for a future REST API (Spring Boot)
+
+📜 License
+
+Licensed under the MIT License.
+Free to use, modify, and distribute with attribution.
+
+🙋‍♂️ Author
+
+Ahmed Felfel
+Backend Developer | Java & Database Enthusiast
+📧 Email: ahmedhfelfel@gmail.com
+
+📍 Hurghada, Egypt

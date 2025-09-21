@@ -13,6 +13,7 @@ import java.util.List;
  *
  * <p>This is a simple JPA entity used by DAOs to query and manage category data.
  */
+@SuppressWarnings("ALL")
 @Entity
 public class Category {
     /**

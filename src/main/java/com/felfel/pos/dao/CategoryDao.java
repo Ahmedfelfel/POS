@@ -19,6 +19,7 @@ import java.util.List;
  *
  * <p>Note: session management (open/close) is done outside these methods; this simple app uses one session per DAO.
  */
+@SuppressWarnings("ALL")
 public class CategoryDao {
     private final Session session = HibernateUtil.getSessionFactory().openSession();
 

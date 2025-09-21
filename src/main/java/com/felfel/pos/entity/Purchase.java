@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
  * - id: primary key
  * - total: monetary total of the purchase
  * - PurchaseDate: timestamp when the purchase was recorded
- *
  * This entity is appended to each time a checkout completes and is used to show historical invoices.
  */
 @Entity
